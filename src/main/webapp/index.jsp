@@ -1256,7 +1256,9 @@
         const mainNav = document.getElementById('mainNav');
         
         mobileMenuBtn.addEventListener('click', () => {
-            mainNav.classList.toggle('active');
+            const isOpen = mainNav.classList.toggle('active');
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
         });
         
         // Dropdown Toggle for Mobile
@@ -1313,14 +1315,7 @@
         });
         
 
-        // Accessible mobile navigation and live product search.
-        const menuButton = document.getElementById('mobileMenuBtn');
-        menuButton.addEventListener('click', () => {
-            const isOpen = mainNav.classList.toggle('active');
-            menuButton.setAttribute('aria-expanded', String(isOpen));
-            menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-        });
-
+        // Live product search.
         const searchForm = document.getElementById('productSearch');
         const searchInput = document.getElementById('searchInput');
         const productGrid = document.querySelector('.products');
@@ -1356,15 +1351,6 @@
             }
         });
 
-        // Keep the cart badge and its accessible label in sync.
-        const cartBadge = document.getElementById('cartCount');
-        document.querySelectorAll('.add-to-cart').forEach((button) => {
-            button.addEventListener('click', () => {
-                const count = Number(cartBadge.textContent || 0) + 1;
-                cartBadge.textContent = String(count);
-                cartBadge.setAttribute('aria-label', count + (count === 1 ? ' item in cart' : ' items in cart'));
-            });
-        });
 
         // Testimonial Slider
         const testimonialSlider = document.querySelector('.testimonial-slider');
