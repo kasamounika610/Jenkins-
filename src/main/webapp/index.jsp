@@ -966,7 +966,7 @@
     <section class="deals">
         <div class="container">
             <div class="section-title">
-                <h2>Big Billon Sale</h2>
+                <h2>Mega Sale</h2>
                 <p>Limited time offers - don't miss out!</p>
             </div>
             
