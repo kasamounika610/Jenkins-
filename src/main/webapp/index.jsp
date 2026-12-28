@@ -904,6 +904,100 @@
             *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
         }
 
+    
+        /* Dark mode storefront theme */
+        :root {
+            color-scheme: dark;
+            --primary: #e2e8f0;
+            --accent: #2dd4bf;
+            --accent-hover: #5eead4;
+            --light: #172033;
+            --dark: #e5edf7;
+            --gray: #a5b4c7;
+            --success: #22c55e;
+            --surface: #111827;
+            --border: #293548;
+            --shadow-soft: 0 14px 36px rgba(0, 0, 0, .28);
+        }
+        body { background: #0b1220; color: #e5edf7; }
+        header {
+            background: rgba(11, 18, 32, .94);
+            border-bottom-color: #263449;
+            box-shadow: 0 5px 22px rgba(0,0,0,.22);
+        }
+        .logo, nav ul li a, .header-icons a, .mobile-menu-btn { color: #e5edf7; }
+        .logo span, nav ul li a:hover, .header-icons a:hover { color: var(--accent); }
+        .dropdown-content {
+            background: #111c2e;
+            border: 1px solid var(--border);
+            box-shadow: 0 14px 30px rgba(0,0,0,.35);
+        }
+        .dropdown-content a { color: #dbe5f2; }
+        .dropdown-content a:hover { background: #1c2a40; }
+        .search-bar { background: #111c2e; border-color: #334155; }
+        .search-bar input { color: #f8fafc; }
+        .search-bar input::placeholder { color: #94a3b8; }
+        .search-bar button { color: #a5b4c7; }
+        .hero {
+            background-image: linear-gradient(110deg, rgba(3, 10, 22, .88), rgba(8, 25, 40, .48)), url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1800&q=85');
+        }
+        .hero p { color: #d4deeb; }
+        .btn-primary { background: #0f9f8f; color: #f8fafc; }
+        .btn-primary:hover { background: #0d9488; }
+        .btn-secondary { color: #f8fafc; border-color: #dbeafe; }
+        .section-title h2 { color: #f1f5f9; }
+        .section-title p { color: #a5b4c7; }
+        .category-card, .product-card, .testimonial-card {
+            background: #111c2e;
+            border-color: #29384d;
+            box-shadow: 0 8px 24px rgba(0,0,0,.2);
+        }
+        .category-card:hover, .product-card:hover {
+            border-color: rgba(45,212,191,.48);
+            box-shadow: 0 16px 34px rgba(0,0,0,.32);
+        }
+        .category-icon { color: #2dd4bf; }
+        .category-card h3, .product-info h3 { color: #f1f5f9; }
+        .category-card p, .product-info .old-price, .user-title { color: #9aabc0; }
+        .product-img { background: #1a273a; }
+        .product-info .price, .deal-price { color: #5eead4; }
+        .product-badge { background: #0f766e; color: #ecfeff; }
+        .add-to-cart { background: #0f766e; color: #f8fafc; }
+        .add-to-cart:hover { background: #0d9488; }
+        .deals { background: linear-gradient(180deg, #0e192a, #0b1220); }
+        .deal-container { background: #111c2e; border-color: #29384d; }
+        .deal-content h3 { color: #f1f5f9; }
+        .deal-content p { color: #c2cede; }
+        .timer-box { background: #203149; color: #f8fafc; }
+        .deal-old-price { color: #9aabc0; }
+        .deal-discount { background: #be3455; }
+        .testimonial-card { color: #d7e0ec; }
+        .testimonial-card p { color: #c4d0df; }
+        .newsletter { background: linear-gradient(120deg, #101d36, #075e59); }
+        .newsletter p { color: #d0e4e5; }
+        .newsletter-form input {
+            background: #f8fafc;
+            color: #172033;
+        }
+        .newsletter-form input::placeholder { color: #64748b; }
+        .newsletter-form button { background: #2dd4bf; color: #062a2a; }
+        .newsletter-form button:hover { background: #5eead4; }
+        footer { background: #070d18; border-top: 1px solid #263449; }
+        .footer-col p, .footer-col ul li a, .footer-bottom { color: #a5b4c7; }
+        .footer-col ul li a:hover { color: #5eead4; }
+        .social-links a { background: #172438; color: #e2e8f0; }
+        .social-links a:hover { background: #0f766e; color: white; }
+        .footer-bottom { border-top-color: #263449; }
+        .no-results { background: #111c2e; color: #cbd5e1; border-color: #3b4b62; }
+        @media (max-width: 768px) {
+            nav { background: #0b1220; border-top-color: #263449; }
+            .dropdown-content { background: transparent; border: 0; box-shadow: none; }
+            .dropdown-content a { color: #cbd5e1; }
+        }
+        @media (prefers-contrast: more) {
+            :root { --border: #64748b; }
+        }
+
     </style>
 </head>
 <body>
