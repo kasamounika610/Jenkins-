@@ -998,7 +998,10 @@
             :root { --border: #64748b; }
         }
 
-    </style>
+    
+/* Summer sale and shopping enhancements */
+.sale-ribbon{background:linear-gradient(110deg,#be123c,#7c3aed);color:#fff;text-align:center;padding:12px 16px;font-weight:700}.sale-ribbon strong{color:#fde68a}.product-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px;flex-wrap:wrap}.product-toolbar label{color:var(--gray);font-size:14px;font-weight:600}.product-toolbar select{margin-left:8px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--dark)}.product-card{position:relative}.wishlist-btn{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:#64748b;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.14);font-size:17px}.wishlist-btn.active{color:#e11d48}.wishlist-count{display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;margin-left:4px;border-radius:20px;background:#e11d48;color:#fff;font-size:11px}.sale-callout{margin:0 0 24px;padding:18px 22px;border:1px solid rgba(225,29,72,.22);border-radius:14px;background:linear-gradient(120deg,rgba(225,29,72,.10),rgba(124,58,237,.10));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.sale-callout strong{color:#e11d48;font-size:20px}.sale-code{border:1px dashed #e11d48;padding:7px 12px;border-radius:8px;font-weight:800;letter-spacing:1px;color:var(--dark)}@media(max-width:576px){.product-toolbar{align-items:flex-start;flex-direction:column}.sale-callout{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
     <!-- Header -->
@@ -1034,12 +1037,14 @@
             
             <div class="header-icons">
                 <a href="#"><i class="far fa-user"></i></a>
-                <a href="#"><i class="far fa-heart"></i></a>
+                <a href="#products" aria-label="View wishlist"><i class="far fa-heart"></i><span class="wishlist-count" id="wishlistCount">0</span></a>
                 <a href="#"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount" aria-label="0 items in cart">0</span></a>
                 <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav"><i class="fas fa-bars" aria-hidden="true"></i></button>
             </div>
         </div>
     </header>
+
+    <div class="sale-ribbon" role="status">LIMITED-TIME SUMMER SALE · <strong>UP TO 80% OFF</strong> · Use code NEXUS80 on eligible items</div>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -1101,6 +1106,8 @@
             <p>Discover what's popular right now</p>
         </div>
         
+        <div class="sale-callout"><div><strong>80% OFF SALE</strong><div>Unlock seasonal savings on selected collection items.</div></div><span class="sale-code">NEXUS80</span></div>
+        <div class="product-toolbar"><label for="productSort">Sort products <select id="productSort"><option value="featured">Featured</option><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option></select></label><span id="wishlistSummary" aria-live="polite">0 items in your wishlist</span></div>
         <div class="products">
             <div class="product-card">
                 <span class="product-badge">New</span>
@@ -1445,6 +1452,34 @@
             }
         });
 
+
+        // Wishlist controls for every product card.
+        const wishlistCount = document.getElementById('wishlistCount');
+        const wishlistSummary = document.getElementById('wishlistSummary');
+        const wishlist = new Set();
+        productCards.forEach((card, index) => {
+            const button = document.createElement('button'); button.type = 'button'; button.className = 'wishlist-btn';
+            button.innerHTML = '<i class="far fa-heart" aria-hidden="true"></i>';
+            button.setAttribute('aria-label', 'Add ' + card.querySelector('h3').textContent + ' to wishlist');
+            button.addEventListener('click', () => {
+                if (wishlist.has(index)) { wishlist.delete(index); button.classList.remove('active'); button.innerHTML = '<i class="far fa-heart" aria-hidden="true"></i>'; }
+                else { wishlist.add(index); button.classList.add('active'); button.innerHTML = '<i class="fas fa-heart" aria-hidden="true"></i>'; }
+                button.setAttribute('aria-label', (wishlist.has(index) ? 'Remove ' : 'Add ') + card.querySelector('h3').textContent + ' to wishlist');
+                wishlistCount.textContent = wishlist.size; wishlistSummary.textContent = wishlist.size + (wishlist.size === 1 ? ' item' : ' items') + ' in your wishlist';
+            }); card.appendChild(button);
+        });
+        // Sort products by name or displayed price.
+        const productSort = document.getElementById('productSort');
+        const originalOrder = new Map(productCards.map((card, index) => [card, index]));
+        productSort.addEventListener('change', () => {
+            const sorted = [...productCards];
+            const priceOf = card => { const m = card.querySelector('.price').textContent.match(/[0-9,]+(?:\\.[0-9]{1,2})?/); return m ? Number(m[0].replace(/,/g, '')) : 0; };
+            if (productSort.value === 'name-asc') sorted.sort((a,b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent));
+            else if (productSort.value === 'price-asc') sorted.sort((a,b) => priceOf(a)-priceOf(b));
+            else if (productSort.value === 'price-desc') sorted.sort((a,b) => priceOf(b)-priceOf(a));
+            else sorted.sort((a,b) => originalOrder.get(a)-originalOrder.get(b));
+            sorted.forEach(card => productGrid.appendChild(card));
+        });
 
         // Testimonial Slider
         const testimonialSlider = document.querySelector('.testimonial-slider');
