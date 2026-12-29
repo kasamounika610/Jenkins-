@@ -1019,7 +1019,38 @@
         .newsletter-message{margin-top:12px;font-weight:600;color:var(--success)}
         body.drawer-open{overflow:hidden}
 
-    </style>
+    
+        /* Friendlier 50% sale and accessibility polish */
+        .sale-ribbon { background:#fff1e8; color:#8a341b; text-align:center; padding:11px 16px; font-weight:600; }
+        .sale-ribbon strong,.sale-callout strong { color:#c2410c; }
+        .sale-callout { border:1px solid #fed7aa; background:#fff7ed; border-radius:16px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; gap:16px; margin:24px 0; color:#7c2d12; }
+        .sale-code { background:#fff; border:1px dashed #ea580c; border-radius:9px; padding:9px 14px; font-weight:700; letter-spacing:.08em; }
+        .product-card:focus-within,.category-card:focus-within { outline:3px solid rgba(15,118,110,.25); outline-offset:3px; }
+        .wishlist-btn,.quick-view-btn { cursor:pointer; }
+        .quick-view-btn { margin-top:9px; width:100%; border:1px solid #cbd5e1; border-radius:7px; padding:8px; background:#fff; color:var(--primary); font-weight:600; }
+        .quick-view-btn:hover { background:var(--light); }
+        .cart-drawer { position:fixed; z-index:300; top:0; right:0; width:min(420px,92vw); height:100vh; background:#fff; box-shadow:-12px 0 40px rgba(15,23,42,.18); padding:24px; transform:translateX(110%); transition:transform .25s ease; display:flex; flex-direction:column; }
+        .cart-drawer.open { transform:translateX(0); }
+        .cart-backdrop { position:fixed; inset:0; z-index:290; background:rgba(15,23,42,.48); opacity:0; visibility:hidden; transition:opacity .25s ease; }
+        .cart-backdrop.open { opacity:1; visibility:visible; }
+        .cart-items { overflow:auto; flex:1; padding:14px 0; }
+        .cart-line { display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid #e2e8f0; padding:14px 0; }
+        .cart-line small { display:block; color:var(--gray); }
+        .cart-qty { display:flex; align-items:center; gap:10px; margin-top:9px; }
+        .cart-qty button,.cart-close { border:1px solid #cbd5e1; border-radius:7px; background:#fff; padding:4px 10px; cursor:pointer; }
+        .cart-remove { border:0; background:none; color:#b91c1c; cursor:pointer; }
+        .cart-footer { border-top:1px solid #e2e8f0; padding-top:16px; }
+        .cart-footer button { width:100%; margin-top:12px; padding:12px; border:0; border-radius:9px; background:var(--primary); color:#fff; font-weight:700; cursor:pointer; }
+        .drawer-open { overflow:hidden; }
+        .quick-view-modal { position:fixed; inset:0; z-index:320; background:rgba(15,23,42,.6); display:none; align-items:center; justify-content:center; padding:20px; }
+        .quick-view-modal.open { display:flex; }
+        .quick-view-panel { position:relative; background:#fff; border-radius:16px; padding:24px; width:min(520px,100%); }
+        .quick-view-panel img { width:100%; height:250px; object-fit:cover; border-radius:10px; }
+        .quick-view-panel button { margin-top:12px; }
+        .no-results,.newsletter-message { text-align:center; color:var(--gray); padding:14px; }
+        button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #0f766e; outline-offset:3px; }
+        @media (max-width:576px) { .sale-callout { align-items:flex-start; flex-direction:column; } .cart-drawer { padding:18px; } }
+</style>
 </head>
 <body>
     <!-- Header -->
@@ -1062,7 +1093,7 @@
         </div>
     </header>
 
-    <div class="sale-ribbon" role="status">LIMITED-TIME SUMMER SALE · <strong>UP TO 80% OFF</strong> · Use code NEXUS80 on eligible items</div>
+    <div class="sale-ribbon" role="status">LIMITED-TIME SUMMER SALE · <strong>UP TO 50% OFF</strong> · Use code NEXUS50 on eligible items</div>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -1124,7 +1155,7 @@
             <p>Discover what's popular right now</p>
         </div>
         
-        <div class="sale-callout"><div><strong>80% OFF SALE</strong><div>Unlock seasonal savings on selected collection items.</div></div><span class="sale-code">NEXUS80</span></div>
+        <div class="sale-callout"><div><strong>50% OFF SALE</strong><div>Unlock seasonal savings on selected collection items.</div></div><span class="sale-code">NEXUS50</span></div>
         <div class="product-toolbar"><label for="productSort">Sort products <select id="productSort"><option value="featured">Featured</option><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option></select></label><span id="wishlistSummary" aria-live="polite">0 items in your wishlist</span></div>
         <div class="products">
             <div class="product-card">
@@ -1318,384 +1349,52 @@
         <div class="cart-items" id="cartItems" aria-live="polite"><p class="cart-empty">Your cart is empty.</p></div>
         <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
         <button class="cart-checkout" id="cartCheckout" type="button">Continue to checkout</button>
-        <p id="checkoutMessage" class="newsletter-message" aria-live="polite"></p>
-    </aside>
-    <div class="quick-view" id="quickView" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle">
-        <div class="quick-view-card"><button class="quick-close" id="quickViewClose" type="button" aria-label="Close product details">✕</button><img id="quickViewImage" alt=""><h2 id="quickViewTitle"></h2><p id="quickViewPrice"></p><p id="quickViewRating"></p><button class="add-to-cart" id="quickViewAdd" type="button">Add to Cart</button></div>
-    </div>
+        <p id="checkoutMessage" class    <script>
+        const mobileMenuBtn=document.getElementById('mobileMenuBtn');
+        const mainNav=document.getElementById('mainNav');
+        if(mobileMenuBtn&&mainNav) mobileMenuBtn.addEventListener('click',()=>{const open=mainNav.classList.toggle('active');mobileMenuBtn.setAttribute('aria-expanded',String(open));});
+        document.querySelectorAll('.dropdown').forEach(dropdown=>dropdown.addEventListener('click',()=>{if(window.innerWidth<=768)dropdown.classList.toggle('active');}));
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-container">
-                <div class="footer-col" id="about">
-                    <h3>NexusShop</h3>
-                    <p>Your one-stop destination for all the latest products in technology, fashion, and lifestyle.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <h3>Shop</h3>
-                    <ul>
-                        <li><a href="#">All Products</a></li>
-                        <li><a href="#">Featured Items</a></li>
-                        <li><a href="#">New Arrivals</a></li>
-                        <li><a href="#">On Sale</a></li>
-                        <li><a href="#">Gift Cards</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h3>Customer Service</h3>
-                    <ul>
-                        <li><a href="#">Contact Us</a></li>
-                        <li><a href="#">FAQs</a></li>
-                        <li><a href="#">Shipping Policy</a></li>
-                        <li><a href="#">Returns & Exchanges</a></li>
-                        <li><a href="#">Track Order</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h3>About</h3>
-                    <ul>
-                        <li><a href="#">Our Story</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                        <li><a href="#">Blog</a></li>
-                    </ul>
-                    <div class="payment-methods">
-                        <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa">
-                        <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="Mastercard">
-                        <img src="https://cdn-icons-png.flaticon.com/512/196/196566.png" alt="American Express">
-                        <img src="https://cdn-icons-png.flaticon.com/512/825/825454.png" alt="PayPal">
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2026 NexusShop. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+        const hours=document.getElementById('hours'), minutes=document.getElementById('minutes'), seconds=document.getElementById('seconds');
+        function updateCountdown(){const end=new Date();end.setHours(23,59,59,999);const diff=Math.max(0,end-Date.now());if(hours)hours.textContent=String(Math.floor(diff/3600000)).padStart(2,'0');if(minutes)minutes.textContent=String(Math.floor(diff/60000)%60).padStart(2,'0');if(seconds)seconds.textContent=String(Math.floor(diff/1000)%60).padStart(2,'0');}
+        updateCountdown();setInterval(updateCountdown,1000);
 
-    <script>
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mainNav = document.getElementById('mainNav');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            const isOpen = mainNav.classList.toggle('active');
-            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
-            mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-        });
-        
-        // Dropdown Toggle for Mobile
-        const dropdowns = document.querySelectorAll('.dropdown');
-        
-        dropdowns.forEach(dropdown => {
-            dropdown.addEventListener('click', () => {
-                if (window.innerWidth <= 768) {
-                    dropdown.classList.toggle('active');
-                }
-            });
-        });
-        
-        // Countdown Timer
-        function updateCountdown() {
-            const now = new Date();
-            const endOfDay = new Date();
-            endOfDay.setHours(23, 59, 59, 999);
-            
-            const diff = endOfDay - now;
-            
-            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-            
-            document.getElementById('hours').textContent = String(Math.floor(hours)).padStart(2, '0');
-            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        const searchForm=document.getElementById('productSearch'), searchInput=document.getElementById('searchInput');
+        const productGrid=document.querySelector('.products'), productCards=Array.from(document.querySelectorAll('.product-card'));
+        if(searchForm&&searchInput&&productGrid){
+            searchForm.addEventListener('submit',event=>{event.preventDefault();const q=searchInput.value.trim().toLowerCase();let count=0;productCards.forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q);if(!card.hidden)count++;});let empty=productGrid.querySelector('.no-results');if(!count){if(!empty){empty=document.createElement('p');empty.className='no-results';empty.setAttribute('role','status');productGrid.appendChild(empty);}empty.textContent='No products found. Try a different search.';}else if(empty)empty.remove();document.getElementById('products')?.scrollIntoView({behavior:'smooth'});});
+            searchInput.addEventListener('input',()=>{if(!searchInput.value.trim()){productCards.forEach(card=>card.hidden=false);productGrid.querySelector('.no-results')?.remove();}});
         }
-        
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-        
-        // Cart interactions are initialized after the product cards are collected.
-        
 
-        // Live product search.
-        const searchForm = document.getElementById('productSearch');
-        const searchInput = document.getElementById('searchInput');
-        const productGrid = document.querySelector('.products');
-        const productCards = Array.from(document.querySelectorAll('.product-card'));
-
-        // Persistent cart with quantity controls, removal and live subtotal.
-        const cart = new Map();
-        const cartDrawer = document.getElementById('cartDrawer');
-        const cartBackdrop = document.getElementById('cartBackdrop');
-        const cartItems = document.getElementById('cartItems');
-        const cartSubtotal = document.getElementById('cartSubtotal');
-        const cartCheckout = document.getElementById('cartCheckout');
-        const checkoutMessage = document.getElementById('checkoutMessage');
-        const money = amount => '
-        searchForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-            const query = searchInput.value.trim().toLowerCase();
-            let visibleCount = 0;
-            productCards.forEach((card) => {
-                const matches = card.textContent.toLowerCase().includes(query);
-                card.hidden = !matches;
-                if (matches) visibleCount += 1;
-            });
-            let emptyState = productGrid.querySelector('.no-results');
-            if (!visibleCount) {
-                if (!emptyState) {
-                    emptyState = document.createElement('p');
-                    emptyState.className = 'no-results';
-                    emptyState.setAttribute('role', 'status');
-                    productGrid.appendChild(emptyState);
-                }
-                emptyState.textContent = query ? 'No products found. Try another search.' : 'No products are available right now.';
-            } else if (emptyState) {
-                emptyState.remove();
-            }
-            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
-        });
-        searchInput.addEventListener('input', () => {
-            if (!searchInput.value.trim()) {
-                productCards.forEach((card) => { card.hidden = false; });
-                const emptyState = productGrid.querySelector('.no-results');
-                if (emptyState) emptyState.remove();
-            }
-        });
-
-
-        // Wishlist controls for every product card.
-        const wishlistCount = document.getElementById('wishlistCount');
-        const wishlistSummary = document.getElementById('wishlistSummary');
-        const wishlist = new Set();
-        productCards.forEach((card, index) => {
-            const button = document.createElement('button'); button.type = 'button'; button.className = 'wishlist-btn';
-            button.innerHTML = '<i class="far fa-heart" aria-hidden="true"></i>';
-            button.setAttribute('aria-label', 'Add ' + card.querySelector('h3').textContent + ' to wishlist');
-            button.addEventListener('click', () => {
-                if (wishlist.has(index)) { wishlist.delete(index); button.classList.remove('active'); button.innerHTML = '<i class="far fa-heart" aria-hidden="true"></i>'; }
-                else { wishlist.add(index); button.classList.add('active'); button.innerHTML = '<i class="fas fa-heart" aria-hidden="true"></i>'; }
-                button.setAttribute('aria-label', (wishlist.has(index) ? 'Remove ' : 'Add ') + card.querySelector('h3').textContent + ' to wishlist');
-                wishlistCount.textContent = wishlist.size; wishlistSummary.textContent = wishlist.size + (wishlist.size === 1 ? ' item' : ' items') + ' in your wishlist';
-            }); card.appendChild(button);
-        });
-        // Sort products by name or displayed price.
-        const productSort = document.getElementById('productSort');
-        const originalOrder = new Map(productCards.map((card, index) => [card, index]));
-        productSort.addEventListener('change', () => {
-            const sorted = [...productCards];
-            const priceOf = card => { const m = card.querySelector('.price').textContent.match(/[0-9,]+(?:\\.[0-9]{1,2})?/); return m ? Number(m[0].replace(/,/g, '')) : 0; };
-            if (productSort.value === 'name-asc') sorted.sort((a,b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent));
-            else if (productSort.value === 'price-asc') sorted.sort((a,b) => priceOf(a)-priceOf(b));
-            else if (productSort.value === 'price-desc') sorted.sort((a,b) => priceOf(b)-priceOf(a));
-            else sorted.sort((a,b) => originalOrder.get(a)-originalOrder.get(b));
-            sorted.forEach(card => productGrid.appendChild(card));
-        });
-
-        const newsletterForm = document.querySelector('.newsletter-form');
-        newsletterForm.addEventListener('submit', event => {
-            event.preventDefault();
-            let message = newsletterForm.querySelector('.newsletter-message');
-            if (!message) { message = document.createElement('p'); message.className = 'newsletter-message'; message.setAttribute('role','status'); newsletterForm.appendChild(message); }
-            message.textContent = 'Thanks for subscribing! Newsletter signup is in demo mode.';
-            newsletterForm.reset();
-        });
-
-        // Testimonial Slider
-        const testimonialSlider = document.querySelector('.testimonial-slider');
-        let isDown = false;
-        let startX;
-        let scrollLeft;
-        
-        testimonialSlider.addEventListener('mousedown', (e) => {
-            isDown = true;
-            startX = e.pageX - testimonialSlider.offsetLeft;
-            scrollLeft = testimonialSlider.scrollLeft;
-        });
-        
-        testimonialSlider.addEventListener('mouseleave', () => {
-            isDown = false;
-        });
-        
-        testimonialSlider.addEventListener('mouseup', () => {
-            isDown = false;
-        });
-        
-        testimonialSlider.addEventListener('mousemove', (e) => {
-            if(!isDown) return;
-            e.preventDefault();
-            const x = e.pageX - testimonialSlider.offsetLeft;
-            const walk = (x - startX) * 2;
-            testimonialSlider.scrollLeft = scrollLeft - walk;
-        });
-    </script>
-</body>
-</html>
- + amount.toFixed(2);
-        const readPrice = card => {
-            const match = card.querySelector('.price').textContent.match(/[0-9,]+(?:\\.[0-9]{1,2})?/);
-            return match ? Number(match[0].replace(/,/g,'')) : 0;
-        };
-        const openCart = () => { cartDrawer.classList.add('open'); cartBackdrop.classList.add('open'); cartDrawer.setAttribute('aria-hidden','false'); document.body.classList.add('drawer-open'); document.getElementById('closeCart').focus(); };
-        const closeCart = () => { cartDrawer.classList.remove('open'); cartBackdrop.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true'); document.body.classList.remove('drawer-open'); };
-        const renderCart = () => {
-            const entries = [...cart.entries()];
-            const count = entries.reduce((sum, entry) => sum + entry[1].quantity, 0);
-            cartCount.textContent = count;
-            cartCount.setAttribute('aria-label', count + ' items in cart');
-            cartItems.innerHTML = '';
-            if (!entries.length) cartItems.innerHTML = '<p class="cart-empty">Your cart is empty. Add something you love!</p>';
-            let subtotal = 0;
-            entries.forEach(([name,item]) => {
-                subtotal += item.price * item.quantity;
-                const line = document.createElement('div'); line.className = 'cart-line';
-                const details = document.createElement('div');
-                const title = document.createElement('strong'); title.textContent = name;
-                const price = document.createElement('small'); price.textContent = money(item.price) + ' each';
-                const qty = document.createElement('div'); qty.className = 'cart-qty';
-                const minus = document.createElement('button'); minus.type='button'; minus.textContent='−'; minus.setAttribute('aria-label','Decrease quantity of '+name);
-                const amount = document.createElement('span'); amount.textContent=item.quantity;
-                const plus = document.createElement('button'); plus.type='button'; plus.textContent='+'; plus.setAttribute('aria-label','Increase quantity of '+name);
-                const remove = document.createElement('button'); remove.type='button'; remove.className='cart-remove'; remove.textContent='Remove';
-                minus.addEventListener('click',()=>{item.quantity--;if(item.quantity<=0)cart.delete(name);renderCart();});
-                plus.addEventListener('click',()=>{item.quantity++;renderCart();});
-                remove.addEventListener('click',()=>{cart.delete(name);renderCart();});
-                qty.append(minus,amount,plus); details.append(title,price,qty); line.append(details,remove); cartItems.appendChild(line);
-            });
-            cartSubtotal.textContent=money(subtotal);
-            try { localStorage.setItem('nexusshop-cart-v1',JSON.stringify([...cart.entries()])); } catch(error) { /* Storage may be unavailable in private browsing. */ }
-        };
-        try { const saved=JSON.parse(localStorage.getItem('nexusshop-cart-v1')||'[]'); saved.forEach(([name,item])=>{if(item&&Number.isFinite(item.price)&&Number.isInteger(item.quantity)&&item.quantity>0)cart.set(name,item);}); } catch(error) { /* Ignore invalid or unavailable saved cart data. */ }
+        const cart=new Map(), cartCount=document.getElementById('cartCount'), cartDrawer=document.getElementById('cartDrawer');
+        const cartBackdrop=document.getElementById('cartBackdrop'), cartItems=document.getElementById('cartItems');
+        const cartSubtotal=document.getElementById('cartSubtotal'), checkoutMessage=document.getElementById('checkoutMessage');
+        const money=value=>'₹'+value.toLocaleString('en-IN',{maximumFractionDigits:2});
+        const priceOf=card=>{const match=card.querySelector('.price')?.textContent.match(/[0-9,]+(?:\\.[0-9]{1,2})?/);return match?Number(match[0].replace(/,/g,'')):0;};
+        const renderCart=()=>{if(!cartItems)return;cartItems.innerHTML='';let count=0,total=0;cart.forEach((item,name)=>{count+=item.quantity;total+=item.price*item.quantity;const line=document.createElement('div');line.className='cart-line';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const price=document.createElement('small');price.textContent=money(item.price)+' each';const qty=document.createElement('div');qty.className='cart-qty';const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease '+name);const number=document.createElement('span');number.textContent=item.quantity;const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Increase '+name);const remove=document.createElement('button');remove.type='button';remove.className='cart-remove';remove.textContent='Remove';minus.onclick=()=>{item.quantity--;if(item.quantity<=0)cart.delete(name);renderCart();};plus.onclick=()=>{item.quantity++;renderCart();};remove.onclick=()=>{cart.delete(name);renderCart();};qty.append(minus,number,plus);info.append(title,price,qty);line.append(info,remove);cartItems.appendChild(line);});if(!count)cartItems.innerHTML='<p class="cart-empty">Your cart is empty. Add a product to get started.</p>';if(cartCount)cartCount.textContent=count;if(cartSubtotal)cartSubtotal.textContent=money(total);try{localStorage.setItem('nexusshop-cart-v2',JSON.stringify([...cart]));}catch(e){}};
+        try{JSON.parse(localStorage.getItem('nexusshop-cart-v2')||'[]').forEach(([name,item])=>{if(item&&Number.isFinite(item.price)&&Number.isInteger(item.quantity)&&item.quantity>0)cart.set(name,item);});}catch(e){}
+        const openCart=()=>{cartDrawer?.classList.add('open');cartBackdrop?.classList.add('open');cartDrawer?.setAttribute('aria-hidden','false');document.body.classList.add('drawer-open');document.getElementById('closeCart')?.focus();};
+        const closeCart=()=>{cartDrawer?.classList.remove('open');cartBackdrop?.classList.remove('open');cartDrawer?.setAttribute('aria-hidden','true');document.body.classList.remove('drawer-open');};
+        const addToCart=card=>{const name=card.querySelector('h3').textContent;const item=cart.get(name)||{price:priceOf(card),quantity:0};item.quantity++;cart.set(name,item);renderCart();};
         renderCart();
-        document.getElementById('openCart').addEventListener('click',event=>{event.preventDefault();openCart();});
-        document.getElementById('closeCart').addEventListener('click',closeCart);
-        cartBackdrop.addEventListener('click',closeCart);
-        document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeCart();document.getElementById('quickView').classList.remove('open');}});
-        const addProductToCart = card => {
-            const name=card.querySelector('h3').textContent;
-            const item=cart.get(name)||{price:readPrice(card),quantity:0};
-            item.quantity++;cart.set(name,item);renderCart();
-        };
-        document.querySelectorAll('.add-to-cart').forEach(button=>{
-            if(button.id==='quickViewAdd')return;
-            button.addEventListener('click',()=>{addProductToCart(button.closest('.product-card'));button.textContent='Added!';setTimeout(()=>button.textContent='Add to Cart',850);});
-        });
-        cartCheckout.addEventListener('click',()=>{checkoutMessage.textContent=cart.size?'Checkout is a demo in this storefront; no payment has been processed.':'Add a product before continuing.';});
-        // Quick-view modal lets shoppers inspect a product before adding it.
-        const quickView=document.getElementById('quickView');
-        let quickViewCard=null;
-        productCards.forEach(card=>{
-            const button=document.createElement('button');button.type='button';button.className='quick-view-btn';button.textContent='Quick View';
-            button.addEventListener('click',()=>{
-                quickViewCard=card;document.getElementById('quickViewImage').src=card.querySelector('.product-img').src;
-                document.getElementById('quickViewImage').alt=card.querySelector('.product-img').alt;
-                document.getElementById('quickViewTitle').textContent=card.querySelector('h3').textContent;
-                document.getElementById('quickViewPrice').textContent=card.querySelector('.price').textContent;
-                document.getElementById('quickViewRating').textContent=card.querySelector('.rating').textContent;
-                quickView.classList.add('open');document.getElementById('quickViewClose').focus();
-            });card.querySelector('.product-info').appendChild(button);
-        });
-        document.getElementById('quickViewClose').addEventListener('click',()=>quickView.classList.remove('open'));
-        quickView.addEventListener('click',event=>{if(event.target===quickView)quickView.classList.remove('open');});
-        document.getElementById('quickViewAdd').addEventListener('click',()=>{if(quickViewCard)addProductToCart(quickViewCard);quickView.classList.remove('open');openCart();});
+        document.getElementById('openCart')?.addEventListener('click',event=>{event.preventDefault();openCart();});
+        document.getElementById('closeCart')?.addEventListener('click',closeCart);cartBackdrop?.addEventListener('click',closeCart);
+        document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeCart();document.getElementById('quickView')?.classList.remove('open');}});
+        document.querySelectorAll('.add-to-cart').forEach(button=>{if(button.id!=='quickViewAdd')button.addEventListener('click',()=>{addToCart(button.closest('.product-card'));const old=button.textContent;button.textContent='Added to cart';setTimeout(()=>button.textContent=old,900);});});
+        document.getElementById('cartCheckout')?.addEventListener('click',()=>{if(checkoutMessage)checkoutMessage.textContent=cart.size?'Demo checkout only — no payment has been taken.':'Your cart is empty.';});
 
-        searchForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-            const query = searchInput.value.trim().toLowerCase();
-            let visibleCount = 0;
-            productCards.forEach((card) => {
-                const matches = card.textContent.toLowerCase().includes(query);
-                card.hidden = !matches;
-                if (matches) visibleCount += 1;
-            });
-            let emptyState = productGrid.querySelector('.no-results');
-            if (!visibleCount) {
-                if (!emptyState) {
-                    emptyState = document.createElement('p');
-                    emptyState.className = 'no-results';
-                    emptyState.setAttribute('role', 'status');
-                    productGrid.appendChild(emptyState);
-                }
-                emptyState.textContent = query ? 'No products found. Try another search.' : 'No products are available right now.';
-            } else if (emptyState) {
-                emptyState.remove();
-            }
-            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
-        });
-        searchInput.addEventListener('input', () => {
-            if (!searchInput.value.trim()) {
-                productCards.forEach((card) => { card.hidden = false; });
-                const emptyState = productGrid.querySelector('.no-results');
-                if (emptyState) emptyState.remove();
-            }
-        });
+        const quickView=document.getElementById('quickView');let selectedCard=null;
+        productCards.forEach(card=>{const button=document.createElement('button');button.type='button';button.className='quick-view-btn';button.textContent='View details';button.addEventListener('click',()=>{selectedCard=card;document.getElementById('quickViewImage').src=card.querySelector('.product-img').src;document.getElementById('quickViewImage').alt=card.querySelector('.product-img').alt;document.getElementById('quickViewTitle').textContent=card.querySelector('h3').textContent;document.getElementById('quickViewPrice').textContent=card.querySelector('.price').textContent;document.getElementById('quickViewRating').textContent=card.querySelector('.rating')?.textContent||'';quickView.classList.add('open');document.getElementById('quickViewClose').focus();});card.querySelector('.product-info')?.appendChild(button);});
+        document.getElementById('quickViewClose')?.addEventListener('click',()=>quickView.classList.remove('open'));
+        quickView?.addEventListener('click',event=>{if(event.target===quickView)quickView.classList.remove('open');});
+        document.getElementById('quickViewAdd')?.addEventListener('click',()=>{if(selectedCard)addToCart(selectedCard);quickView.classList.remove('open');openCart();});
 
-
-        // Wishlist controls for every product card.
-        const wishlistCount = document.getElementById('wishlistCount');
-        const wishlistSummary = document.getElementById('wishlistSummary');
-        const wishlist = new Set();
-        productCards.forEach((card, index) => {
-            const button = document.createElement('button'); button.type = 'button'; button.className = 'wishlist-btn';
-            button.innerHTML = '<i class="far fa-heart" aria-hidden="true"></i>';
-            button.setAttribute('aria-label', 'Add ' + card.querySelector('h3').textContent + ' to wishlist');
-            button.addEventListener('click', () => {
-                if (wishlist.has(index)) { wishlist.delete(index); button.classList.remove('active'); button.innerHTML = '<i class="far fa-heart" aria-hidden="true"></i>'; }
-                else { wishlist.add(index); button.classList.add('active'); button.innerHTML = '<i class="fas fa-heart" aria-hidden="true"></i>'; }
-                button.setAttribute('aria-label', (wishlist.has(index) ? 'Remove ' : 'Add ') + card.querySelector('h3').textContent + ' to wishlist');
-                wishlistCount.textContent = wishlist.size; wishlistSummary.textContent = wishlist.size + (wishlist.size === 1 ? ' item' : ' items') + ' in your wishlist';
-            }); card.appendChild(button);
-        });
-        // Sort products by name or displayed price.
-        const productSort = document.getElementById('productSort');
-        const originalOrder = new Map(productCards.map((card, index) => [card, index]));
-        productSort.addEventListener('change', () => {
-            const sorted = [...productCards];
-            const priceOf = card => { const m = card.querySelector('.price').textContent.match(/[0-9,]+(?:\\.[0-9]{1,2})?/); return m ? Number(m[0].replace(/,/g, '')) : 0; };
-            if (productSort.value === 'name-asc') sorted.sort((a,b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent));
-            else if (productSort.value === 'price-asc') sorted.sort((a,b) => priceOf(a)-priceOf(b));
-            else if (productSort.value === 'price-desc') sorted.sort((a,b) => priceOf(b)-priceOf(a));
-            else sorted.sort((a,b) => originalOrder.get(a)-originalOrder.get(b));
-            sorted.forEach(card => productGrid.appendChild(card));
-        });
-
-        // Testimonial Slider
-        const testimonialSlider = document.querySelector('.testimonial-slider');
-        let isDown = false;
-        let startX;
-        let scrollLeft;
-        
-        testimonialSlider.addEventListener('mousedown', (e) => {
-            isDown = true;
-            startX = e.pageX - testimonialSlider.offsetLeft;
-            scrollLeft = testimonialSlider.scrollLeft;
-        });
-        
-        testimonialSlider.addEventListener('mouseleave', () => {
-            isDown = false;
-        });
-        
-        testimonialSlider.addEventListener('mouseup', () => {
-            isDown = false;
-        });
-        
-        testimonialSlider.addEventListener('mousemove', (e) => {
-            if(!isDown) return;
-            e.preventDefault();
-            const x = e.pageX - testimonialSlider.offsetLeft;
-            const walk = (x - startX) * 2;
-            testimonialSlider.scrollLeft = scrollLeft - walk;
-        });
+        const wishlist=new Set(), wishlistCount=document.getElementById('wishlistCount'), wishlistSummary=document.getElementById('wishlistSummary');
+        productCards.forEach((card,index)=>{const button=document.createElement('button');button.type='button';button.className='wishlist-btn';button.setAttribute('aria-label','Add to wishlist');button.innerHTML='<i class="far fa-heart" aria-hidden="true"></i>';button.addEventListener('click',()=>{if(wishlist.has(index)){wishlist.delete(index);button.classList.remove('active');button.innerHTML='<i class="far fa-heart" aria-hidden="true"></i>';}else{wishlist.add(index);button.classList.add('active');button.innerHTML='<i class="fas fa-heart" aria-hidden="true"></i>';}if(wishlistCount)wishlistCount.textContent=wishlist.size;if(wishlistSummary)wishlistSummary.textContent=wishlist.size+' saved item(s)';});card.appendChild(button);});
+        const productSort=document.getElementById('productSort'), originalOrder=new Map(productCards.map((card,index)=>[card,index]));
+        productSort?.addEventListener('change',()=>{const sorted=[...productCards];if(productSort.value==='name-asc')sorted.sort((a,b)=>a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent));else if(productSort.value==='price-asc')sorted.sort((a,b)=>priceOf(a)-priceOf(b));else if(productSort.value==='price-desc')sorted.sort((a,b)=>priceOf(b)-priceOf(a));else sorted.sort((a,b)=>originalOrder.get(a)-originalOrder.get(b));sorted.forEach(card=>productGrid.appendChild(card));});
+        document.querySelector('.newsletter-form')?.addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;let message=form.querySelector('.newsletter-message');if(!message){message=document.createElement('p');message.className='newsletter-message';message.setAttribute('role','status');form.appendChild(message);}message.textContent='Thank you for subscribing! This demo does not send emails yet.';form.reset();});
+        const slider=document.querySelector('.testimonial-slider');if(slider){let down=false,start=0,left=0;slider.addEventListener('mousedown',e=>{down=true;start=e.pageX-slider.offsetLeft;left=slider.scrollLeft;});slider.addEventListener('mouseleave',()=>down=false);slider.addEventListener('mouseup',()=>down=false);slider.addEventListener('mousemove',e=>{if(down){e.preventDefault();slider.scrollLeft=left-(e.pageX-slider.offsetLeft-start)*2;}});}
     </script>
 </body>
 </html>
